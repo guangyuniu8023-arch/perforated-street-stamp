@@ -7,7 +7,7 @@
 | 字段 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | `photos` | `string[]` | 是 | — | 1 张街景/建筑照片的工作区相对路径（亦兼容 `photo` 字符串）。 |
-| `text` | `string[]` | 否 | `["BERLIN", "FRIEDRICHSHAIN"]` | 邮票顶部左上、右上两处地名标签；拉丁字母自动转大写，含中文自动切换内置中文字体。 |
+| `text` | `string[]` | 否 | `["BERLIN", "FRIEDRICHSHAIN"]` | 邮票顶部左上、右上两处地名标签；默认纯英文（拉丁字母自动转大写，仅用户明确要求时支持中文兜底）。 |
 | `focus` | `number[]` | 否 | `[0.50, 0.50]` | 全幅底图 cover 裁切焦点 `[fx, fy]`（0～1）。 |
 | `stamp_rect` | `number[]` | 否 | `[168, 279, 382, 648]` | 邮票外框 `[x, y, w, h]`（按 720×1280 基准等比缩放；若四值均在 `0..1` 则按画布比例解析；亦兼容 `stampRect`）。 |
 | `ink` | `object` | 否 | `{"dark":"#1c462c","light":"#dae156"}` | 双色油墨：暗部深森林绿、亮部酸黄绿（亦支持顶层 `dark_ink` / `light_ink`）。 |
@@ -45,4 +45,4 @@ python3 '<包路径>/scripts/render.py' --out '<输出目录>' --config-json '{"
 ## 4. 常见错误码与内置字体许可
 
 - `INVALID_CONFIG_JSON` / `MISSING_PHOTO` / `PHOTO_NOT_FOUND` / `PHOTO_DECODE_ERROR`：核对 JSON 语法及照片相对路径后最多修正重跑 1 次。
-- 内置字体 `assets/fonts/JetBrainsMono-Bold.ttf`、`assets/fonts/Inter-ExtraBold.ttf`、`assets/fonts/NotoSansSC-Bold.ttf` 均采用 SIL Open Font License 1.1（完整协议见 `assets/fonts/OFL.txt`）。
+- 内置字体 `assets/fonts/JetBrainsMono-Bold.ttf`、`assets/fonts/Inter-ExtraBold.ttf`、`assets/fonts/NotoSansSC-Bold.ttf`（仅在用户明确指定中文文案时的字形兜底）均采用 SIL Open Font License 1.1（完整协议见 `assets/fonts/OFL.txt`）。
